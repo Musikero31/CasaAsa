@@ -1,5 +1,5 @@
 <!-- Menu Item Information -->
-<div class="card shadow-sm mb-4" [formGroup]="menuItemForm">
+<div class="card shadow-sm mb-4" [formGroup]="menuItemForm()">
     <div class="card-header bg-white">
         <h5 class="mb-0">Menu Item Information</h5>
     </div>
@@ -8,7 +8,9 @@
         <div class="row g-3">
 
             <!-- Menu Item Name -->
-            <input type="hidden" id="id" formControlName="id"/>
+            <input type="hidden" id="id" 
+                formControlName="menuId"
+                [value]="menuDetailItem?.menuId"/>
             <div class="col-md-8">
                 <label for="menuName" class="form-label">
                     Menu Item Name
@@ -19,6 +21,7 @@
                     id="menuName"
                     placeholder="Enter menu item name"
                     [readOnly]="isReadonly"
+                    [value]="menuDetailItem?.name"
                     formControlName="name">
             </div>
 
@@ -27,11 +30,14 @@
                 <label for="category" class="form-label">
                     Category
                 </label>
-                <select class="form-select" id="category" formControlName="categoryId" [disabled]="isReadonly">
+                <select class="form-select" id="category" 
+                    formControlName="categoryId" [disabled]="isReadonly">
                     <option [ngValue]="0">Select category</option>
                     @for (category of categories; track category.categoryId) {
-                        <option [ngValue]="category.categoryId">{{ category.categoryName }}</option>
-                    }                    
+                        <option [ngValue]="category.categoryId">
+                            {{ category.categoryName }}
+                        </option>
+                    }
                 </select>
             </div>
 
@@ -55,7 +61,7 @@
                     Price
                 </label>
                 <div class="input-group">
-                    <span class="input-group-text">$</span>
+                    <span class="input-group-text">RM</span>
                     <input
                         type="number"
                         class="form-control"

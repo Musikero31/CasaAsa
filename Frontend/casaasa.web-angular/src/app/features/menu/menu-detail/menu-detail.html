@@ -16,7 +16,9 @@
     </div>
 
     <!-- Menu Item Information -->
-    <menu-item-info [isReadonly]="false"/>
+    <menu-item-info [isReadonly]="isReadonly" 
+        [menuItemForm]="menuDetail"
+        [menuDetailItem]="menuDetailItem" />
 
     <!-- Action Buttons -->
     <div class="d-flex justify-content-end gap-2">
@@ -24,7 +26,7 @@
             Cancel
         </button>
 
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn btn-primary" (click)="onSave()">
             Save
         </button>
     </div>

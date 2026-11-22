@@ -1,5 +1,5 @@
 export interface MenuDetailModel {
-    id: number;
+    menuId: number;
     name: string;
     description: string;
     categoryId: number;

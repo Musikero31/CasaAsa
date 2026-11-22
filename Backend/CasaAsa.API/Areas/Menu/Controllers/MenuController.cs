@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using CasaAsa.API.Areas.Menu.Data;
 using CasaAsa.API.Areas.Menu.Models;
+using CasaAsa.API.Models;
 using CasaAsa.Business.Component.Menu;
 using CasaAsa.Core.BusinessModels;
 using Microsoft.AspNetCore.Authorization;
@@ -78,7 +79,11 @@ namespace CasaAsa.API.Areas.Menu.Controllers
 
             await _menuComponent.CreateMenuDetailAsync(menu);
 
-            return Ok("New menu created");
+            return Ok(new CasaResponse
+            {
+                Success = true,
+                Message = "New menu created"
+            });
         }
 
         [HttpPut]
@@ -110,7 +115,7 @@ namespace CasaAsa.API.Areas.Menu.Controllers
             return Ok("Menu availability status has been updated.");
         }
 
-        [HttpGet]
+        [HttpGet ("{menuId}")]
         [Authorize(Roles = "Admin,Customer")]
         public async Task<IActionResult> GetMenuDetails(int menuId)
         {

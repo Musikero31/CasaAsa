@@ -11,8 +11,11 @@ namespace CasaAsa.API.Configuration.Profiles
         public MenuCategoryViewModelProfiles()
         {
             CreateMap<MenuCategoryRequest, MenuCategory>().ReverseMap();
-            CreateMap<MenuCategoryViewModel, MenuCategories>().ReverseMap();
-            CreateMap<MenuViewModel, Menu>().ReverseMap();
+            CreateMap<MenuCategoryViewModel, MenuCategories>()
+                .ReverseMap();
+            CreateMap<MenuViewModel, Menu>()
+                .ForMember(dest => dest.MenuCategoryId, source => source.MapFrom(src => src.CategoryId))
+                .ReverseMap();
         }
     }
 }

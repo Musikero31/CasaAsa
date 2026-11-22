@@ -1,8 +1,9 @@
 import { Component, DestroyRef, forwardRef, 
-  inject, OnInit, ChangeDetectorRef, Input } from '@angular/core';
+  inject, OnInit, Input, 
+  OnChanges, input } from '@angular/core';
 import { MenuApiService } from '../../services/features/menu-api.service';
-import { ControlValueAccessor, FormBuilder, NG_VALUE_ACCESSOR,
-  ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormGroup, NG_VALUE_ACCESSOR,
+  ReactiveFormsModule } from '@angular/forms';
 import { MenuDetailModel } from '../../models/menu/menu-detail.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MenuCategoryModel } from '../../models/menu/menu-category.model';
@@ -20,51 +21,44 @@ import { MenuCategoryModel } from '../../models/menu/menu-category.model';
     }
   ]
 })
-export class MenuItemInfo implements OnInit, ControlValueAccessor {
-  private _menuItemFormBuilder = inject(FormBuilder);
+export class MenuItemInfo implements OnInit, OnChanges {
+  
   private _menuApiService = inject(MenuApiService);
   private _destroyRef = inject(DestroyRef);
-  private _cdRef = inject(ChangeDetectorRef);
+  //private _cdRef = inject(ChangeDetectorRef);
 
   @Input() isReadonly = false;
+  @Input() menuDetailItem: MenuDetailModel | null = null;
 
-  private onMenuItemChange = (_: MenuDetailModel | null) => {};
   categories: MenuCategoryModel[] = [];
 
-  readonly menuItemForm = this._menuItemFormBuilder.group({
-    id: [0],
-    name: ['', [Validators.required]],
-    description: ['', [Validators.required]],
-    categoryId: [0, [Validators.required, Validators.min(1)]],
-    categoryName: ['', [Validators.required]],
-    price: [0, [Validators.required, Validators.min(1)]],
-    //imageUrl: ['']
-  });
+  readonly menuItemForm = input.required<FormGroup>();
 
-  constructor() {
-    this.menuItemForm.valueChanges
-      .pipe(takeUntilDestroyed(this._destroyRef))
-      .subscribe(value => {
-        if (this.menuItemForm.valid) {
-          this.onMenuItemChange(value as MenuDetailModel);
-        } 
-        else {
-          this.onMenuItemChange(null);
-        }
-      });
-  }
+  constructor() { }
 
   ngOnInit(): void {
     this.loadCategories();
+
+    this.menuItemForm().valueChanges
+        .pipe(takeUntilDestroyed(this._destroyRef))
+        .subscribe(value => {
+            console.log('Form values:', value);
+        });
+  }
+
+  ngOnChanges(): void {
+    if (this.menuDetailItem) {
+      this.menuItemForm().patchValue(this.menuDetailItem, { emitEvent: false });
+    }
   }
 
   private loadCategories(): void {
     this._menuApiService.getMenuCategories()
       .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe({
-        next: (result: MenuCategoryModel[]) => {
+        next: (result) => {
           this.categories = result;
-          this._cdRef.detectChanges();
+          //this._cdRef.detectChanges();
 
           console.log("Loaded categories:", this.categories);
         },
@@ -74,29 +68,7 @@ export class MenuItemInfo implements OnInit, ControlValueAccessor {
       });
   }
 
-  writeValue(value: MenuDetailModel): void {
-    if (!value) {
-      this.menuItemForm.reset();
-      return;
-    }
-
-    this.menuItemForm.patchValue(value, { emitEvent: false });
+  clearFields(): void {
+    this.menuItemForm().reset();
   }
-
-  registerOnChange(fn: (value: MenuDetailModel | null) => void): void { 
-    this.onMenuItemChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onMenuItemChange = fn;
-  }
-
-  setDisabledState?(isDisabled: boolean): void {
-    if (isDisabled) {
-      this.menuItemForm.disable();
-    } 
-    else {
-      this.menuItemForm.enable();
-    }
-  }  
 }

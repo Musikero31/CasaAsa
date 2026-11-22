@@ -4,7 +4,7 @@ import { MenuItemInfo } from '../../../shared/components/menu-item-info/menu-ite
 
 @Component({
   selector: 'casa-meal-of-the-day-admin',
-  imports: [MenuItemInfo],
+  //imports: [MenuItemInfo],
   templateUrl: './meal-of-the-day.admin.html',
   styleUrl: './meal-of-the-day.admin.scss',
 })

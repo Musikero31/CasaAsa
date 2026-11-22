@@ -1,4 +1,6 @@
-﻿namespace CasaAsa.API.Configuration
+﻿using CasaAsa.API.Models;
+
+namespace CasaAsa.API.Configuration
 {
     public sealed class GlobalExceptionHandlingMiddleware
     {
@@ -27,10 +29,11 @@
                 context.Response.StatusCode = StatusCodes.Status500InternalServerError;
                 context.Response.ContentType = "application/json";
 
-                await context.Response.WriteAsJsonAsync(new
+                await context.Response.WriteAsJsonAsync<CasaResponse>(new CasaResponse
                 {
-                    error = "An unexpected error occurred",
-                    traceId = context.TraceIdentifier
+                    Success = false,
+                    Errors = ["An unexpected error occurred while processing your request. Please try again later. If the problem persists, contact support and provide the trace ID."],
+                    Message = $"Trace Id: {context.TraceIdentifier}"
                 });
             }
         }
