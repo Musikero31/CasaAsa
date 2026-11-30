@@ -1,9 +1,8 @@
 export interface MenuDetailModel {
     menuId: number;
     name: string;
-    description: string;
+    description: string | null;
     categoryId: number;
-    categoryName: string;
     price: number;
-    imageUrl: string; // To be replaced with the document model for images in the future
+    //imageUrl: string | null; // To be replaced with the document model for images in the future
 }

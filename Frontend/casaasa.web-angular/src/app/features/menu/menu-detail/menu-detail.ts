@@ -1,5 +1,5 @@
 import { Component, inject, viewChild } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItemInfo } from '../../../shared/components/menu-item-info/menu-item-info';
@@ -8,7 +8,7 @@ import { MenuApiService } from '../../../shared/services/features/menu-api.servi
 
 @Component({
   selector: 'casa-menu-detail',
-  imports: [MenuItemInfo],
+  imports: [MenuItemInfo, ReactiveFormsModule],
   templateUrl: './menu-detail.html',
   styleUrl: './menu-detail.scss',
 })
@@ -24,15 +24,8 @@ export class MenuDetail implements OnInit {
   pageTitle: string | undefined;
 
   menuDetailItem: MenuDetailModel | null = null;
-  //readonly menuDetail = this._menuFormBuilder.control<MenuDetailModel | null>(null);
-  readonly menuDetail = this._menuFormBuilder.group({
-    menuId: 0,
-    name: ['', [Validators.required]],
-    description: ['', [Validators.required]],
-    categoryId: [0, [Validators.required, Validators.min(1)]],
-    price: [0, [Validators.required, Validators.min(1)]],
-    //imageUrl: ['']
-  })
+  
+  readonly menuDetail = this._menuFormBuilder.control<MenuDetailModel | null>(null);
 
   constructor() {}
 
@@ -82,7 +75,5 @@ export class MenuDetail implements OnInit {
         console.error("Failed to load menu details:", err);
       }
     });
-  }
-
-  
+  }  
 }
