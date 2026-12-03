@@ -15,7 +15,7 @@ export interface PasswordInfo {
   templateUrl: './password-component.html',
   styleUrl: './password-component.scss',
   providers: [
-    {///////////////dddd
+    {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => PasswordComponent),
       multi: true
@@ -37,7 +37,8 @@ export class PasswordComponent implements ControlValueAccessor, Validator {
   readonly passwordForm = this._passwordFormBuilder.group({
     password: ['', [Validators.required, Validators.minLength(6)]],
     confirmPassword: ['', [Validators.required, Validators.minLength(6)]]
-  }, {
+  }, 
+  {
     validators: [passwordsShouldBeSame()]
   });
 

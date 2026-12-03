@@ -19,6 +19,7 @@
     "@angular/router": "^21.2.0",
     "@ng-select/ng-select": "^21.8.2",
     "bootstrap": "^5.3.8",
+    "ngx-bootstrap": "^21.2.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

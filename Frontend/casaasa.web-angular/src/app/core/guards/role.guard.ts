@@ -22,7 +22,8 @@ export const roleGuard: CanActivateFn = (route) => {
     let userRole = currentUser.roles[0];
 
     if (!hasAccess) {
-        return _router.createUrlTree([`/${userRole}/dashboard`])
+        alert("Unauthorized access. You do not have permission to view this page.");
+        return _router.createUrlTree([`/${userRole.toLocaleLowerCase()}/dashboard`])
     }
 
     return true;
