@@ -21,7 +21,15 @@
                                         class="form-control"
                                         formControlName="firstName"
                                         (change)="setSameContactName()"
+                                        [class.is-invalid]="registerForm.controls.firstName.invalid && 
+                                            registerForm.controls.firstName.touched"
                                         placeholder="First Name">
+                                    @if(registerForm.controls.firstName.hasError('required') && 
+                                        registerForm.controls.firstName.touched) {
+                                        <div class="invalid-feedback">
+                                            First name is required.
+                                        </div>
+                                    }                                    
                                 </div>
 
                                 <div class="mb-3">
@@ -31,7 +39,15 @@
                                         class="form-control"
                                         formControlName="lastName"
                                         (change)="setSameContactName()"
-                                        placeholder="Last Name">
+                                        [class.is-invalid]="registerForm.controls.lastName.invalid && 
+                                            registerForm.controls.lastName.touched"
+                                        placeholder="Last Name"> 
+                                        @if(registerForm.controls.lastName.hasError('required') && 
+                                            registerForm.controls.lastName.touched) { 
+                                            <div class="invalid-feedback">
+                                                Last name is required.
+                                            </div>
+                                        }                                 
                                 </div>
 
                                 <div class="mb-3">
@@ -40,7 +56,21 @@
                                         type="email"
                                         class="form-control"
                                         formControlName="username"
-                                        placeholder="Email Address">
+                                        placeholder="Email Address"
+                                        [class.is-invalid]="registerForm.controls.username.invalid && 
+                                            registerForm.controls.username.touched">
+                                    @if(registerForm.controls.username.hasError('required') && 
+                                        registerForm.controls.username.touched) {
+                                        <div class="invalid-feedback">
+                                            Email address is required.
+                                        </div>
+                                    }
+                                    @if(registerForm.controls.username.hasError('email') && 
+                                        registerForm.controls.username.touched) {
+                                        <div class="invalid-feedback">
+                                            Please enter a valid email address.
+                                        </div>
+                                    }
                                 </div>
 
                                 <password-component
@@ -54,7 +84,21 @@
                                         class="form-control"
                                         formControlName="phoneNumber"
                                         (change)="setSamePhoneNumber()"
-                                        placeholder="Phone Number">
+                                        placeholder="Phone Number"
+                                        [class.is-invalid]="registerForm.controls.phoneNumber.invalid && 
+                                            registerForm.controls.phoneNumber.touched">
+                                    @if(registerForm.controls.phoneNumber.hasError('required') && 
+                                        registerForm.controls.phoneNumber.touched) {
+                                        <div class="invalid-feedback">
+                                            Phone number is required.
+                                        </div>
+                                    }
+                                    @if(registerForm.controls.phoneNumber.hasError('pattern') && 
+                                        registerForm.controls.phoneNumber.touched) {
+                                        <div class="invalid-feedback">
+                                            Please enter a valid phone number.
+                                        </div>
+                                    }
                                 </div>
 
                             </div>
@@ -68,7 +112,15 @@
                                         type="text"
                                         class="form-control"
                                         formControlName="addressLine1"
-                                        placeholder="Address Line 1">
+                                        placeholder="Address Line 1"
+                                        [class.is-invalid]="registerForm.controls.addressLine1.invalid && 
+                                            registerForm.controls.addressLine1.touched">
+                                    @if(registerForm.controls.addressLine1.hasError('required') && 
+                                        registerForm.controls.addressLine1.touched) {
+                                        <div class="invalid-feedback">
+                                            Address line 1 is required.
+                                        </div>
+                                    }
                                 </div>
 
                                 <div class="mb-1">
@@ -76,7 +128,7 @@
                                         type="text"
                                         class="form-control"
                                         formControlName="addressLine2"
-                                        placeholder="Address Line 2">
+                                        placeholder="Address Line 2">                                    
                                 </div>
 
                                 <div class="mb-3">
@@ -84,7 +136,9 @@
                                         type="text"
                                         class="form-control"
                                         formControlName="addressLine3"
-                                        placeholder="Address Line 3">
+                                        placeholder="Address Line 3"
+                                        [class.is-invalid]="registerForm.controls.addressLine3.invalid && 
+                                            registerForm.controls.addressLine3.touched">
                                 </div>
 
                                 <div class="row">
@@ -94,17 +148,20 @@
                                             type="text"
                                             class="form-control"
                                             formControlName="city"
-                                            placeholder="City">
+                                            placeholder="City"
+                                            [class.is-invalid]="registerForm.controls.city.invalid && 
+                                                registerForm.controls.city.touched">
+                                        @if(registerForm.controls.city.hasError('required') && 
+                                            registerForm.controls.city.touched) {
+                                            <div class="invalid-feedback">
+                                                City is required.
+                                            </div>
+                                        }
                                     </div>                                    
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
-                                        <label class="form-label">State Code</label>
-                                        <!-- <input
-                                            type="text"
-                                            class="form-control"
-                                            formControlName="state"
-                                            placeholder="State Code"> -->
+                                        <label class="form-label">State Code</label>                                        
                                         <ng-select
                                             [items]="states"
                                             bindLabel="name"
@@ -112,8 +169,16 @@
                                             [searchable]="true"
                                             [clearable]="true"
                                             formControlName="state"
-                                            placeholder="State Code">
+                                            placeholder="State Code"
+                                            [class.is-invalid]="registerForm.controls.state.invalid && 
+                                                registerForm.controls.state.touched">
                                         </ng-select>
+                                        @if(registerForm.controls.state.hasError('required') && 
+                                            registerForm.controls.state.touched) {
+                                            <div class="invalid-feedback">
+                                                State code is required.
+                                            </div>
+                                        }
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Zip Code</label>
@@ -121,7 +186,9 @@
                                             type="text"
                                             class="form-control"
                                             formControlName="zipCode"
-                                            placeholder="Zip Code">
+                                            placeholder="Zip Code"
+                                            [class.is-invalid]="registerForm.controls.zipCode.invalid && 
+                                                registerForm.controls.zipCode.touched">
                                     </div>
                                 </div>
 
@@ -132,7 +199,15 @@
                                             type="text"
                                             class="form-control"
                                             formControlName="contactPerson"
-                                            placeholder="Contact Person">
+                                            placeholder="Contact Person"
+                                            [class.is-invalid]="registerForm.controls.contactPerson.invalid && 
+                                                registerForm.controls.contactPerson.touched">
+                                        @if(registerForm.controls.contactPerson.hasError('required') && 
+                                            registerForm.controls.contactPerson.touched) {
+                                            <div class="invalid-feedback">
+                                                Contact person is required.
+                                            </div>
+                                        }
                                     </div>
 
                                     <div class="col-md-6 mb-3">
@@ -141,7 +216,15 @@
                                             type="text"
                                             class="form-control"
                                             formControlName="contactNumber"
-                                            placeholder="Contact Number">
+                                            placeholder="Contact Number"
+                                            [class.is-invalid]="registerForm.controls.contactNumber.invalid && 
+                                                registerForm.controls.contactNumber.touched">
+                                        @if(registerForm.controls.contactNumber.hasError('required') && 
+                                            registerForm.controls.contactNumber.touched) {
+                                            <div class="invalid-feedback">
+                                                Contact number is required.
+                                            </div>
+                                        }
                                     </div>
                                 </div>
                                 <div class="row">

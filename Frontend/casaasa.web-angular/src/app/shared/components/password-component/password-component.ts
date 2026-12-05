@@ -91,5 +91,9 @@ export class PasswordComponent implements ControlValueAccessor, Validator {
     else {
       this.passwordForm.enable();
     }
-  }  
+  }
+  
+  markComponentAsTouched() {
+    this.passwordForm.markAllAsTouched();
+  }
 }
