@@ -1,6 +1,7 @@
 import { Component, DestroyRef, forwardRef, 
   inject, OnInit, Input, 
-  OnChanges } from '@angular/core';
+  OnChanges, 
+  SimpleChanges} from '@angular/core';
 import { MenuApiService } from '../../services/features/menu-api.service';
 import { ControlValueAccessor, FormBuilder, FormGroup, NG_VALIDATORS, NG_VALUE_ACCESSOR,
   ReactiveFormsModule, 
@@ -53,7 +54,9 @@ export class MenuItemInfo implements OnInit, OnChanges, ControlValueAccessor, Va
       //imageUrl: this._menuItemFormBuilder.control<string | null>(null)
   });
 
-  constructor() { }
+  constructor() { 
+    alert("menu-item-info component is called");
+  }
 
   writeValue(value: MenuDetailModel | null): void {
     if (!value) {
@@ -92,6 +95,7 @@ export class MenuItemInfo implements OnInit, OnChanges, ControlValueAccessor, Va
 
   ngOnInit(): void {
     this.loadCategories();
+    alert("ngOnInit Read-only: " + this.isReadonly);
 
     this.menuItemForm.valueChanges
         .pipe(takeUntilDestroyed(this._destroyRef))
@@ -110,8 +114,18 @@ export class MenuItemInfo implements OnInit, OnChanges, ControlValueAccessor, Va
         });
   }
 
-  ngOnChanges(): void {
-    if (this.menuDetailItem) {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['isReadonly']) {
+      if (this.isReadonly) {
+        this.menuItemForm.disable({ emitEvent: false });
+      } else {
+        this.menuItemForm.enable({ emitEvent: false });
+      }
+    }
+
+    alert("ngOnChanges Read-only: " + this.isReadonly);
+
+    if (changes['menuDetailItem'] && this.menuDetailItem) {
       this.menuItemForm.patchValue(this.menuDetailItem, { emitEvent: false });
     }
   }

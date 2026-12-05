@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using CasaAsa.API.Areas.MealPlan.Data;
 using CasaAsa.API.Areas.Menu.Data;
 using CasaAsa.API.Areas.Menu.Models;
 using CasaAsa.Core.BusinessModels;
@@ -16,6 +17,7 @@ namespace CasaAsa.API.Configuration.Profiles
             CreateMap<MenuViewModel, Menu>()
                 .ForMember(dest => dest.MenuCategoryId, source => source.MapFrom(src => src.CategoryId))
                 .ReverseMap();
+            CreateMap<MealPlanDetail, MealPlanDetailViewModel>().ReverseMap();
         }
     }
 }

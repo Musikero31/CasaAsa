@@ -31,7 +31,6 @@ export class MenuOfTheDayDetail implements OnInit {
 
   ngOnInit(): void { 
     this.pageTitle = this._route.snapshot.routeConfig?.title as string;
-    alert(this.pageTitle);
   }
 
 }
